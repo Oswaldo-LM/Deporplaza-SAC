@@ -210,7 +210,13 @@ public class SecurityConfig {
 
                         .requestMatchers(
                                 HttpMethod.POST,
-                                "/api/reservas/web"
+                                "/api/reservas/web",
+                                "/api/reservas/web/**"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/reservas/web/**"
                         ).permitAll()
 
 
@@ -361,7 +367,9 @@ public class SecurityConfig {
                         "http://127.0.0.1:*",
 
                         "https://*.ngrok-free.dev",
-                        "https://*.ngrok-free.app"
+                        "https://*.ngrok-free.app",
+
+                        "https://*.loca.lt"
                 )
         );
 
